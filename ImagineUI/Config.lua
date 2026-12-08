@@ -309,8 +309,9 @@ end
 -- Slash Commands
 -- ==========================================
 
-SLASH_IMAGINEUI1 = "/imi"
+SLASH_IMAGINEUI1 = "/iui"
 SLASH_IMAGINEUI2 = "/imagineui"
+SLASH_IMAGINEUI3 = "/imui"
 
 SlashCmdList["IMAGINEUI"] = function(message)
     if not ns.DB then
