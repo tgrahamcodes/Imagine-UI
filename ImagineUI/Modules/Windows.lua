@@ -9,52 +9,64 @@ function ns.RegisterWindowSkin(name, callback)
 end
 
 function ns.SkinWindow(frame)
+	
+	-- Remove decorative character model backgrounds.
+	local corners = {
+		"TopLeft",
+		"TopRight",
+		"BotLeft",
+		"BotRight",
+	}
+
+	for _, corner in ipairs(corners) do
+    	local texture = _G[
+			"CharacterModelFrameBackground" .. corner
+		]
+
+		if texture then
+			texture:SetAlpha(0)
+		end
+	end
+
+	-- Remove model background overlay.
+	if CharacterModelScene and CharacterModelScene.BackgroundOverlay then
+		CharacterModelScene.BackgroundOverlay:SetAlpha(0)
+	end
+
     if not frame or styledWindows[frame] then
         return
     end
 
-    local size = ns.DB.appearance.borderSize or 1
-
-    -- Darken the existing window background.
-    local bg = frame.Bg
-        or _G[frame:GetName() .. "Bg"]
-
-    if bg and bg.SetVertexColor then
-        bg:SetVertexColor(ns.GetColor("panel"))
+    -- Remove Blizzard borders.
+    if frame.NineSlice then
+        frame.NineSlice:SetAlpha(0)
     end
 
-    -- Minimal borders.
-    local function CreateBorder()
-        local texture = frame:CreateTexture(
-            nil, "OVERLAY", nil, 7
-        )
-
-        texture:SetColorTexture(ns.GetColor("border"))
-
-        return texture
+    -- Replace the original background.
+    if frame.Bg then
+        frame.Bg:SetColorTexture(ns.GetColor("background"))
     end
 
-    local top = CreateBorder()
-    top:SetPoint("TOPLEFT")
-    top:SetPoint("TOPRIGHT")
-    top:SetHeight(size)
+    -- Create a solid background and thin border.
+    local backdrop = CreateFrame(
+        "Frame", nil, frame, "BackdropTemplate"
+    )
 
-    local bottom = CreateBorder()
-    bottom:SetPoint("BOTTOMLEFT")
-    bottom:SetPoint("BOTTOMRIGHT")
-    bottom:SetHeight(size)
+    backdrop:SetAllPoints(frame)
+    backdrop:SetFrameLevel(
+        math.max(0, frame:GetFrameLevel() - 1)
+    )
 
-    local left = CreateBorder()
-    left:SetPoint("TOPLEFT")
-    left:SetPoint("BOTTOMLEFT")
-    left:SetWidth(size)
+    backdrop:SetBackdrop({
+        bgFile = "Interface\\Buttons\\WHITE8X8",
+        edgeFile = "Interface\\Buttons\\WHITE8X8",
+        edgeSize = 1,
+    })
 
-    local right = CreateBorder()
-    right:SetPoint("TOPRIGHT")
-    right:SetPoint("BOTTOMRIGHT")
-    right:SetWidth(size)
+    backdrop:SetBackdropColor(ns.GetColor("background"))
+    backdrop:SetBackdropBorderColor(ns.GetColor("border"))
 
-    styledWindows[frame] = true
+    styledWindows[frame] = backdrop
 end
 
 local function ApplySkins()
