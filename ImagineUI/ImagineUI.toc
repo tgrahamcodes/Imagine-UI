@@ -9,7 +9,7 @@
 ## X-Website: https://github.com/tgrahamcodes/Imagine-UI
 
 # Foundation
-Defaults.luaa
+Defaults.lua
 Theme.lua
 Core.lua
 Config.lua
