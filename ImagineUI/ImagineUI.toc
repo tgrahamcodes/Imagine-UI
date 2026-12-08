@@ -1,6 +1,7 @@
 ## Interface: 16001
 ## Title: |cff98FFB3Imagine|r|cffF5BDE6UI|r
-## Notes: Deep blacks, pastel accents, and modern minimalism.## Author: Tom Graham
+## Notes: Deep blacks, pastel accents, and modern minimalism.
+## Author: Tom Graham
 ## Version: 0.1.0
 ## SavedVariables: ImagineUIDB
 ## OptionalDeps: BetterBlizzFrames, BetterBlizzPlates, Bartender4, Masque, NeatPlates, ForeverBuffFrames, MoveAny
@@ -8,7 +9,7 @@
 ## X-Website: https://github.com/tgrahamcodes/Imagine-UI
 
 # Foundation
-Defaults.lua
+Defaults.luaa
 Theme.lua
 Core.lua
 Config.lua
