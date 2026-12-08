@@ -213,10 +213,10 @@ eventFrame:SetScript("OnEvent", function(self, event, ...)
             ns.RunWhenSafe(ns.InitializeModules)
             ns.RunWhenSafe(ns.InitializeIntegrations)
 
-            ns.Print(
-                ns.ColorText("v" .. ns.Version, "teal") ..
-                " loaded. Type /imagine for settings."
-            )
+			ns.Print(
+				ns.ColorText("v" .. ns.Version, "teal") ..
+				" loaded. Type /iui for settings."
+			)
         else
             ns.Print("ImagineUI is disabled.")
         end

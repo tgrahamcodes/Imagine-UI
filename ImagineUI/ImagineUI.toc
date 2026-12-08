@@ -1,0 +1,44 @@
+## Interface: 16001
+## Title: |cff98FFB3Imagine|r|cffF5BDE6UI|r
+## Notes: Deep blacks, pastel accents, and modern minimalism.## Author: Tom Graham
+## Version: 0.1.0
+## SavedVariables: ImagineUIDB
+## OptionalDeps: BetterBlizzFrames, BetterBlizzPlates, Bartender4, Masque, NeatPlates, ForeverBuffFrames, MoveAny
+## X-Category: User Interface
+## X-Website: https://github.com/tgrahamcodes/Imagine-UI
+
+# Foundation
+Defaults.lua
+Theme.lua
+Core.lua
+Config.lua
+
+# Modules
+Modules/Windows.lua
+Modules/UnitFrames.lua
+Modules/ActionBars.lua
+Modules/Buffs.lua
+Modules/CastBars.lua
+Modules/Minimap.lua
+Modules/Tooltips.lua
+
+# Window skins
+Skins/Character.lua
+Skins/Spellbook.lua
+Skins/Talents.lua
+Skins/Professions.lua
+Skins/QuestLog.lua
+Skins/Merchant.lua
+Skins/AuctionHouse.lua
+Skins/Options.lua
+Skins/Buttons.lua
+Skins/Scrollbars.lua
+
+# Addon integrations
+Integrations/BetterBlizzFrames.lua
+Integrations/BetterBlizzPlates.lua
+Integrations/Bartender4.lua
+Integrations/Masque.lua
+Integrations/NeatPlates.lua
+Integrations/ForeverBuffFrames.lua
+Integrations/MoveAny.lua
